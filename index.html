@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sneha Modi — Product Manager</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1A3A5C;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --gray-50: #F8F8F6;
+    --gray-100: #EFEFEB;
+    --gray-400: #888780;
+    --gray-700: #444441;
+    --gray-900: #1A1A18;
+    --white: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: var(--gray-900);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #E8E8E4;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-name { font-weight: 600; font-size: 15px; color: var(--navy); letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-size: 14px; color: var(--gray-700); }
+  .nav-links a:hover { color: var(--teal); text-decoration: none; }
+
+  /* LAYOUT */
+  .container { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 5rem 0; }
+  section + section { border-top: 1px solid var(--gray-100); }
+
+  /* HERO */
+  .hero { padding: 6rem 0 4rem; }
+  .hero-label {
+    display: inline-block;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--teal);
+    background: var(--teal-light);
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600; line-height: 1.15;
+    color: var(--navy); letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 span { color: var(--teal); }
+  .hero-sub {
+    font-size: 18px; color: var(--gray-700);
+    max-width: 560px; margin-bottom: 2rem; line-height: 1.6;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px; padding: 4px 12px;
+    border: 1px solid #D3E8E2;
+    border-radius: 20px; color: var(--teal);
+    background: var(--teal-light);
+  }
+
+  /* SECTION HEADINGS */
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--teal-mid);
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-size: 1.6rem; font-weight: 600;
+    color: var(--navy); letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .section-intro { font-size: 16px; color: var(--gray-700); margin-bottom: 3rem; max-width: 620px; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+  .about-stat { padding: 1.25rem; background: var(--gray-50); border-radius: 10px; border: 1px solid var(--gray-100); }
+  .about-stat-num { font-size: 1.75rem; font-weight: 600; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+  .about-stat-label { font-size: 13px; color: var(--gray-400); }
+  .about-body { font-size: 15.5px; color: var(--gray-700); line-height: 1.75; }
+  .about-body p + p { margin-top: 1rem; }
+
+  /* CASE STUDIES */
+  .case-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .case-card:hover { border-color: #C5DED8; }
+  .case-tag {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+  .tag-payments { background: var(--teal-light); color: var(--teal); }
+  .tag-platform { background: #E6F1FB; color: #185FA5; }
+  .tag-strategy { background: var(--amber-light); color: var(--amber); }
+  .case-card h3 { font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+  .case-card .case-context { font-size: 13px; color: var(--gray-400); margin-bottom: 1rem; }
+  .case-body { font-size: 15px; color: var(--gray-700); line-height: 1.7; margin-bottom: 1.25rem; }
+  .case-outcomes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .outcome-pill {
+    font-size: 12px; padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--gray-50); border: 1px solid var(--gray-100);
+    color: var(--gray-700);
+  }
+  .outcome-pill.highlight {
+    background: var(--teal-light); border-color: #C5DED8; color: var(--teal);
+  }
+
+  /* FETCH SECTION */
+  .fetch-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .fetch-card h3 { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.75rem; }
+  .fetch-card p { font-size: 15px; color: var(--gray-700); line-height: 1.7; }
+  .fetch-card p + p { margin-top: 0.75rem; }
+  .insight-list { margin-top: 1rem; padding-left: 1.1rem; }
+  .insight-list li { font-size: 15px; color: var(--gray-700); line-height: 1.7; margin-bottom: 0.4rem; }
+
+  /* CONTACT */
+  .contact-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; border-radius: 8px;
+    font-size: 14px; font-weight: 500;
+    border: 1px solid var(--gray-100);
+    background: var(--white); color: var(--gray-700);
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.15s;
+  }
+  .contact-btn:hover { border-color: var(--teal-mid); color: var(--teal); text-decoration: none; }
+  .contact-btn.primary { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .contact-btn.primary:hover { background: var(--teal); border-color: var(--teal); color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--gray-100);
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 13px; color: var(--gray-400);
+  }
+
+  @media (max-width: 600px) {
+    .about-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Sneha Modi</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#fetch">Fetch</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-label">Product Manager &mdash; Payments &amp; Fintech</div>
+    <h1>Building products that make <span>payments frictionless.</span></h1>
+    <p class="hero-sub">Senior PM with 6+ years in payments infrastructure, platform products, and global fintech. Based in Chicago.</p>
+    <div class="hero-chips">
+      <span class="chip">Payments Infrastructure</span>
+      <span class="chip">0 to 1 Products</span>
+      <span class="chip">B2B &amp; Consumer Fintech</span>
+      <span class="chip">Global Platform Products</span>
+      <span class="chip">Card &amp; Rewards Programs</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">Background</p>
+    <h2>Who I am</h2>
+    <p class="section-intro">I started my career as a web developer, but quickly realized my passion was upstream &mdash; understanding what users actually needed and building the right thing, not just the thing I was told to build.</p>
+    <div class="about-grid">
+      <div class="about-stat">
+        <div class="about-stat-num">6+</div>
+        <div class="about-stat-label">Years in product management</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">3</div>
+        <div class="about-stat-label">Industries: Fintech, Ad Tech, Insurance</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">20k+</div>
+        <div class="about-stat-label">Accounts managed across payments portfolio</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num">30+</div>
+        <div class="about-stat-label">Global enterprise customers onboarded at Oracle</div>
+      </div>
+    </div>
+    <div class="about-body">
+      <p>Most recently I was a Senior PM at Oracle OCI, where I owned the Alloy Customer Support Platform across sovereign cloud regions in the EU, Japan, Jordan, and New Zealand &mdash; building a 0-to-1 platform that onboarded global enterprise operators and filed a patent for core platform innovation.</p>
+      <p>Before Oracle, I spent several years at LexisNexis (Accuity) owning a global payments data portfolio. I launched the IBAN product line, led a complex re-platforming of 70+ payment data files, and drove meaningful improvements in straight-through processing rates for banks and fintechs. Payments infrastructure is where I feel most at home.</p>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="work">
+    <p class="section-label">Case studies</p>
+    <h2>Selected work</h2>
+    <p class="section-intro">Three examples of how I approach product problems &mdash; from strategy through execution.</p>
+
+    <!-- Case 1 -->
+    <div class="case-card">
+      <span class="case-tag tag-payments">Payments Infrastructure</span>
+      <h3>Launching a new payment validation product from 0 to 1</h3>
+      <p class="case-context">LexisNexis Risk Solutions (Accuity) &mdash; Senior Product Manager</p>
+      <div class="case-body">
+        <p>Banks and fintechs were experiencing high failed payment rates on cross-border transactions due to incorrect IBAN validation. No structured IBAN product existed in our portfolio despite clear demand from our payment operations customers.</p>
+        <p>I ran discovery with banking and fintech customers to validate the need, scoped and defined the product, partnered with engineering and data sourcing teams to build it, and led the full go-to-market: pricing, packaging, sales enablement, and a targeted beta program with key accounts. I identified an underserved SMB fintech segment doing cross-border payments as the primary market and built the GTM strategy around it.</p>
+        <p>The product became the fastest-growing in the portfolio and created a new, measurable customer segment where none had existed before.</p>
+      </div>
+      <div class="case-outcomes">
+        <span class="outcome-pill highlight">40% sales growth in new segment</span>
+        <span class="outcome-pill">Full 0-to-1 ownership</span>
+        <span class="outcome-pill">Cross-border payment friction reduced</span>
+        <span class="outcome-pill">CEO-recognized launch</span>
+      </div>
+    </div>
+
+    <!-- Case 2 -->
+    <div class="case-card">
+      <span class="case-tag tag-platform">Platform Product</span>
+      <h3>Reversing revenue attrition through data-driven product strategy</h3>
+      <p class="case-context">LexisNexis Risk Solutions (Accuity) &mdash; Senior Product Manager</p>
+      <div class="case-body">
+        <p>We were seeing annual revenue attrition in our payments product, with customers citing pricing as the main driver. Competitive analysis confirmed our price point was higher than alternatives.</p>
+        <p>Rather than accepting churn or lowering prices globally, I dug into usage data across 20,000+ accounts. I found that large pockets of customers &mdash; regional banks, domestic payment processors &mdash; were paying for global data coverage but only used a subset of it. I proposed a Country Configuration product tier that gave customers access to the regional data they actually needed at an appropriate price point.</p>
+        <p>I modeled the revenue impact, built the business case, got CEO-level sign-off, led implementation, and subsequently built upselling workflows into the restricted view to create an upgrade path.</p>
+      </div>
+      <div class="case-outcomes">
+        <span class="outcome-pill highlight">40% improvement in quarterly sales</span>
+        <span class="outcome-pill highlight">Reversed 10% revenue attrition</span>
+        <span class="outcome-pill">Data-driven segmentation</span>
+        <span class="outcome-pill">Product-led upsell model</span>
+      </div>
+    </div>
+
+    <!-- Case 3 -->
+    <div class="case-card">
+      <span class="case-tag tag-strategy">Stakeholder Alignment</span>
+      <h3>Shipping a platform that 3 prior teams had failed to deliver</h3>
+      <p class="case-context">LexisNexis Risk Solutions (Accuity) &mdash; Senior Product Manager</p>
+      <div class="case-body">
+        <p>A critical data migration project &mdash; moving 70+ payment data files to a new source while providing a zero-disruption experience for 800 accounts &mdash; had been attempted and failed three times before I took it on.</p>
+        <p>I took a fundamentally different approach: instead of treating it as a technical replication, I shadowed customers and reverse-engineered requirements from their actual use of the files. I sequenced the migration iteratively, file by file, so we could learn and adjust rather than doing a big-bang launch. I worked with the data research team to identify the highest-priority fields in the new source, which accelerated development significantly.</p>
+        <p>Zero revenue attrition during migration. The methodology I built became the standard approach for future migrations at the company.</p>
+      </div>
+      <div class="case-outcomes">
+        <span class="outcome-pill highlight">800 accounts migrated</span>
+        <span class="outcome-pill highlight">Zero revenue attrition</span>
+        <span class="outcome-pill">Completed in &lt;8 months</span>
+        <span class="outcome-pill">Became internal standard</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FETCH-SPECIFIC SECTION -->
+  <section id="fetch">
+    <p class="section-label">Product thinking</p>
+    <h2>On the Fetch Pay card opportunity</h2>
+    <p class="section-intro">I spent time with the Fetch app before applying. Here's how I think about the PM challenge in this role.</p>
+
+    <div class="fetch-card">
+      <h3>What makes the Fetch Pay card different from a typical co-branded card</h3>
+      <p>Most co-branded cards are standalone financial products that happen to offer rewards. The Fetch Pay card is different because it lives inside an app where users already have a deeply established rewards behavior &mdash; they're used to earning points from receipts, offers, and everyday purchases. The card's job is to make every dollar spent feel like a Fetch moment, not a separate financial product the user has to remember exists.</p>
+      <p>That framing changes the PM priorities significantly. Activation and first-use aren't just onboarding metrics &mdash; they're about bridging the user's existing Fetch habit to a new earning surface. The biggest risk isn't acquisition; it's disconnection between the card experience and the app experience the user already loves.</p>
+    </div>
+
+    <div class="fetch-card">
+      <h3>Where I see the biggest product opportunity</h3>
+      <p>The cardholder lifecycle has a natural drop-off problem: users apply, activate, use the card a few times, and then revert to their existing cards because the incremental points don't feel meaningful in isolation. The opportunity is in surfacing card earning moments inside the Fetch app feed &mdash; showing users in real time that their card spend is accelerating their points balance in the same way a receipt submission does.</p>
+      <ul class="insight-list">
+        <li>Contextual earning nudges at the point of offer redemption: "Use your Fetch Pay card for this offer and earn 2x points."</li>
+        <li>Unified spend + receipt view so power users see the complete picture of their Fetch rewards activity in one place.</li>
+        <li>Card-specific milestone rewards that create engagement loops independent of the standard rewards program.</li>
+      </ul>
+    </div>
+
+    <div class="fetch-card">
+      <h3>My relevant experience for this role</h3>
+      <p>I haven't owned a consumer card product end-to-end, and I want to be straightforward about that. What I bring is deep experience in the payments infrastructure and compliance layer that sits beneath card programs &mdash; routing, validation, STP, and the operational workflows that make fund movement reliable at scale. I also have direct experience building 0-to-1 financial products, managing complex partner and third-party integrations, and translating payment complexity into clean user-facing experiences.</p>
+      <p>The cardholder lifecycle at Fetch is fundamentally a product integration and engagement problem. That's exactly where my background is strongest.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Get in touch</p>
+    <h2>Let's talk</h2>
+    <p class="section-intro">I'm actively exploring Senior PM roles in payments and fintech. I'm based in Chicago and open to in-office and hybrid roles.</p>
+    <div class="contact-row">
+      <a href="mailto:snehamodi15@gmail.com" class="contact-btn primary">Email me</a>
+      <a href="https://linkedin.com/in/snehamodi" class="contact-btn">LinkedIn</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Sneha Modi &mdash; Senior Product Manager &mdash; Chicago, IL</p>
+</footer>
+
+</body>
+</html>
